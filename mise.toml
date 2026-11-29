@@ -54,13 +54,13 @@ node = "aqua:nodejs/node"
 kubectl = "1.37.2"
 
 # Task 2.1 — SHA256-verified tools (aqua-registry per-tool checksums.txt).
-gh = "2.104.0"
+gh = "2.105.0"
 kustomize = "5.8.3"
 kubeseal = "0.41.2"
 kubeconform = "0.8.0"
 kind = "0.33.0"
-act = "0.2.97"
-tekton-cli = "0.46.2"   # binary is `tkn`; mise registry key is tekton-cli
+act = "0.2.98"
+tekton-cli = "0.47.0"   # binary is `tkn`; mise registry key is tekton-cli
 # Pipelines-as-Code CLI (binary: tkn-pac). No short alias in mise's registry,
 # so use the explicit aqua: key form.
 "aqua:tektoncd/pipelines-as-code" = "0.54.0"
@@ -89,7 +89,7 @@ slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/
 slsa_signer_issuer = "https://token.actions.githubusercontent.com"
 
 [tools.argocd]
-version = "3.6.1"
+version = "3.6.2"
 slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0"
 slsa_signer_issuer = "https://token.actions.githubusercontent.com"
 
@@ -104,7 +104,7 @@ slsa_signer_issuer = "https://token.actions.githubusercontent.com"
 # references gpg, so the script can't be silently dropped on a future bump.
 
 [tools.helm]
-version = "4.3.1"
+version = "4.3.2"
 postinstall = "/etc/mise/aqua-registry/helm-postinstall.sh"
 
 [tools.terraform]
@@ -124,7 +124,7 @@ postinstall = "/etc/mise/aqua-registry/terraform-postinstall.sh"
 
 # renovate: datasource=github-releases depName=kubevirt/kubevirt
 [tools."http:virtctl"]
-version = "1.9.1"
+version = "1.10.0"
 
 [tools."http:virtctl".platforms]
 linux-x64   = { url = "https://github.com/kubevirt/kubevirt/releases/download/v{{ version }}/virtctl-v{{ version }}-linux-amd64" }
@@ -163,7 +163,7 @@ linux-arm64 = { url = "https://mirror.openshift.com/pub/openshift-v4/aarch64/cli
 # blocked. The build needs gcc-c++/make/python3 (present in the Dockerfile
 # layer and the bin/run-pinned-mise bootstrap).
 [tools."npm:t3"]
-version = "0.1.11"
+version = "0.1.13"
 # Keep fresh t3 releases and their npm dependencies available immediately.
 minimum_release_age = "0s"
 allow_builds = ["node-pty"]
@@ -183,7 +183,7 @@ allow_builds = ["node-pty"]
 # tests/mise-expected-verification.toml points at `rc`.
 # renovate: datasource=github-releases depName=rustfs/cli
 [tools."http:rustfs-cli"]
-version = "0.1.37"
+version = "0.1.38"
 
 [tools."http:rustfs-cli".platforms]
 linux-x64   = { url = "https://github.com/rustfs/cli/releases/download/v{{ version }}/rustfs-cli-linux-amd64-gnu-v{{ version }}.tar.gz" }
