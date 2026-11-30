@@ -240,11 +240,11 @@ change was deliberate.
 Weekly release automation uses three Monday schedules in the
 `America/New_York` time zone so they stay aligned with Eastern time across DST:
 
-- `build.yaml` runs at 06:00, builds and tests the devcontainer, and publishes
+- `build.yaml` runs at 00:17, builds and tests the devcontainer, and publishes
   `:latest`.
-- `release-prepare.yaml` runs at 06:30, regenerates `mise.lock` on the open
+- `release-prepare.yaml` runs at 00:47, regenerates `mise.lock` on the open
   Renovate mise PR, and enables GitHub auto-merge with `RELEASE_PAT`.
-- `release.yaml` runs at 08:00 and promotes the already-tested
+- `release.yaml` runs at 02:17 and promotes the already-tested
   `ghcr.io/igou-io/igou-devenv:latest` image by digest to an immutable
   `:YYYY.MM.DD` tag, creates a `vYYYY.MM.DD` git tag, and publishes a GitHub
   Release. It does not rebuild the image.
