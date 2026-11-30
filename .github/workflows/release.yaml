@@ -1,6 +1,6 @@
 name: release (weekly CalVer)
 
-# Monday 08:00 Eastern. PROMOTES the already-built, already-tested :latest image
+# Monday 02:17 Eastern. PROMOTES the already-built, already-tested :latest image
 # (build.yaml builds+tests+pushes :latest on every push to main) to an immutable
 # dated tag by digest — no rebuild — so the released image is byte-identical to
 # what CI tested. Then pushes git tag vYYYY.MM.DD and a GitHub Release with auto
@@ -16,7 +16,7 @@ name: release (weekly CalVer)
 
 on:
   schedule:
-    - cron: '0 8 * * 1'
+    - cron: '17 2 * * 1'
       timezone: America/New_York
   workflow_dispatch:
     inputs:
@@ -89,8 +89,8 @@ jobs:
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "Promoting ghcr.io/igou-io/igou-devenv@$digest -> :${{ steps.plan.outputs.version }}" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # :latest is a floating tag: the 06:30 release-prepare merge kicks off a
-      # ~10 min build, so an 08:00 release could promote last week's digest
+      # :latest is a floating tag: the 00:47 release-prepare merge kicks off a
+      # ~10 min build, so a 02:17 release could promote last week's digest
       # while the release notes claim this week's merges. The image's
       # org.opencontainers.image.revision label (stamped by build.yaml) is the
       # ground truth for what :latest was built from — require it to match

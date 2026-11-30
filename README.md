@@ -434,13 +434,13 @@ A Monday pipeline cuts a dated release of the devcontainer, with all schedules
 using the `America/New_York` time zone so they track Eastern daylight-saving
 changes:
 
-- `build.yaml` (06:00 Eastern) builds, tests, and publishes `:latest`.
-- `release-prepare.yaml` (06:30 Eastern) regenerates `mise.lock` on the week's
+- `build.yaml` (00:17 Eastern) builds, tests, and publishes `:latest`.
+- `release-prepare.yaml` (00:47 Eastern) regenerates `mise.lock` on the week's
   Renovate mise PR and enables GitHub auto-merge (it can't merge itself — the
   hosted app can't regenerate the lock); GitHub merges it once `build` passes.
   It also runs when Renovate opens or updates the same-repository mise group
   PR, so time-sensitive tools do not wait for the weekly schedule.
-- `release.yaml` (08:00 Eastern) promotes the tested `:latest` digest to
+- `release.yaml` (02:17 Eastern) promotes the tested `:latest` digest to
   `ghcr.io/igou-io/igou-devenv:YYYY.MM.DD` (no rebuild — byte-identical to what
   CI tested), tags `vYYYY.MM.DD`, and creates a GitHub Release with notes + SBOM.
 

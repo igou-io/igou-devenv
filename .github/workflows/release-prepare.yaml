@@ -1,13 +1,13 @@
 name: release-prepare (mise lock)
 
-# On Renovate PR updates and Monday 06:30 Eastern (after its Sunday run).
+# On Renovate PR updates and Monday 00:47 Eastern (after its Sunday run).
 # Renovate cannot regenerate
 # mise.lock (hosted Mend app, no postUpgradeTasks), so its mise-tools PR is
 # stale. This job regenerates the lock, pushes it (which re-triggers CI), and
 # enables GitHub native auto-merge — using RELEASE_PAT so the push re-triggers
 # workflows (a GITHUB_TOKEN push would not) and the bot can merge. GitHub
 # squash-merges the PR once the required `build` check passes; this job no longer
-# blocks waiting. The 08:00 release.yaml then ships.
+# blocks waiting. The 02:17 release.yaml then ships.
 
 on:
   pull_request:
@@ -18,7 +18,7 @@ on:
     paths:
       - mise.toml
   schedule:
-    - cron: '30 6 * * 1'
+    - cron: '47 0 * * 1'
       timezone: America/New_York
   workflow_dispatch:
 
