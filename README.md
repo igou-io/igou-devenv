@@ -292,6 +292,8 @@ ExternalSecret-rendered env catalog using `AGENT_PROFILE` and
 `AGENT_PROFILE_ENVDIR` (default `/etc/agent/envs`).
 
 `envs/read-only.env` bundles the OCP, rk8s, RouterOS, and TrueNAS readers.
+`envs/vps-scratch.env` is the `scratch-app` publisher: it can manage only
+ConfigMaps and Secrets in the VPS `scratch` namespace, over the tailnet.
 The `ocp-alerts`, `ocp-logs`, `routeros-ro`, and `truenas-ro` infrastructure
 helpers remain available after activating the appropriate profile.
 
