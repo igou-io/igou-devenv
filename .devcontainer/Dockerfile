@@ -288,7 +288,7 @@ RUN chown -R igou:igou /home/igou/.config
 # The signed manifest supplies per-platform checksums, so version bumps need no
 # SHA recapture. Like Codex/OpenCode, Claude bypasses the release-age delay.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION="2.1.334"
+ARG CLAUDE_CODE_VERSION="2.1.335"
 ARG CLAUDE_CODE_PGP_FPR="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 # Keep image pins authoritative rather than updating binaries at runtime.
 ENV DISABLE_AUTOUPDATER=1
@@ -388,9 +388,9 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.4.3"
-ARG OPENCODE_SHA256_X64="e1fbde9c041bab547842149d09273f387aa4062fda51f9c16af7dc339abb01be"
-ARG OPENCODE_SHA256_ARM64="b6310e052c3403902f637f4a56890afe4e7d570fe131f153b198006d711741a3"
+ARG OPENCODE_VERSION="2.4.4"
+ARG OPENCODE_SHA256_X64="199f7fedf5d86784d2143a1d2315a38dd1f1f98431acac2caf96e01391fed251"
+ARG OPENCODE_SHA256_ARM64="442f7da51e81ce8e56a3006452e5a1dd6d9cfdf0057e094023bbc0c978c04d45"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
 # consumers (Hermes kubernetes-backend session pods run this image with
 # BASH_ENV=/home/igou/.bashrc and no /workspace/igou-devenv checkout) get
