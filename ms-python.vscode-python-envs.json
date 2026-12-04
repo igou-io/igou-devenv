@@ -120,6 +120,11 @@
       "version": "1.44.0",
       "releaseTimestamp": "2026-11-16T21:45:57.830Z",
       "isStable": true
+    },
+    {
+      "version": "1.46.0",
+      "releaseTimestamp": "2026-12-04T00:42:35.757Z",
+      "isStable": true
     }
   ]
 }
