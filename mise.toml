@@ -51,10 +51,10 @@ node = "aqua:nodejs/node"
 
 [tools]
 # Standalone upstream kubectl owns the command; do not link oc's bundled copy.
-kubectl = "1.37.2"
+kubectl = "1.37.3"
 
 # Task 2.1 — SHA256-verified tools (aqua-registry per-tool checksums.txt).
-gh = "2.105.0"
+gh = "2.106.0"
 kustomize = "5.8.3"
 kubeseal = "0.41.2"
 kubeconform = "0.8.0"
@@ -79,7 +79,7 @@ node = "26.13.1"
 # provenance. Keep the exact generator ref; a publisher changing its signer
 # must fail verification until that change is reviewed.
 [tools.flux2]
-version = "2.10.0"
+version = "2.10.1"
 slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0"
 slsa_signer_issuer = "https://token.actions.githubusercontent.com"
 
@@ -89,7 +89,7 @@ slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/
 slsa_signer_issuer = "https://token.actions.githubusercontent.com"
 
 [tools.argocd]
-version = "3.6.2"
+version = "3.6.3"
 slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0"
 slsa_signer_issuer = "https://token.actions.githubusercontent.com"
 
@@ -163,7 +163,7 @@ linux-arm64 = { url = "https://mirror.openshift.com/pub/openshift-v4/aarch64/cli
 # blocked. The build needs gcc-c++/make/python3 (present in the Dockerfile
 # layer and the bin/run-pinned-mise bootstrap).
 [tools."npm:t3"]
-version = "0.1.13"
+version = "0.1.14"
 # Keep fresh t3 releases and their npm dependencies available immediately.
 minimum_release_age = "0s"
 allow_builds = ["node-pty"]
