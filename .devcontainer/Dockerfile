@@ -340,9 +340,9 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   curl -sL "https://downloads.cursor.com/lab/<VER>/linux/x64/agent-cli-package.tar.gz" | sha256sum
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
-ARG CURSOR_AGENT_VERSION="2026.11.22-e9042b2"
-ARG CURSOR_AGENT_SHA256_X64="7663b1c5d1b56e095ef8e23bef38d66df6cfd665c4873470214e0e411f0f97b3"
-ARG CURSOR_AGENT_SHA256_ARM64="7b7dd0020fb9a2a9e1e7e3f39e2f9f512d1dd9577174ecda8aa82ac31dbc9565"
+ARG CURSOR_AGENT_VERSION="2026.12.04-3564be9"
+ARG CURSOR_AGENT_SHA256_X64="49a6a2d2c1aa87ad1156d1e639bdefc679c698e90191f7ef591803824063bc68"
+ARG CURSOR_AGENT_SHA256_ARM64="53792978c23e6fdd50f7153908a3e0a4afa41d861026c16fd745959eaaf5ee44"
 USER igou
 RUN set -eux; \
     ARCH_RAW=$(uname -m); \
