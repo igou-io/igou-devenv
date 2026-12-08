@@ -388,9 +388,9 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.4.5"
-ARG OPENCODE_SHA256_X64="b8267b620dc96ff1b093c25a601226e315c346b9eb9a5ab0a8be5849ac871c7e"
-ARG OPENCODE_SHA256_ARM64="057ac6274a93efb63f6356d4f3f32b3c76873a787abcdbd913a540c841939bfa"
+ARG OPENCODE_VERSION="2.4.6"
+ARG OPENCODE_SHA256_X64="7ea1bb324f2b9953aef0c477fd34c32059f73c2e92eecac089f9243691574c95"
+ARG OPENCODE_SHA256_ARM64="a891efcfda191b692f2456f295a7d8a5081562b83b6446c23d8725b1ab4da1f9"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
 # consumers (Hermes kubernetes-backend session pods run this image with
 # BASH_ENV=/home/igou/.bashrc and no /workspace/igou-devenv checkout) get
