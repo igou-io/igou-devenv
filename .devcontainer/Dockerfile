@@ -388,7 +388,7 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.4.5"
+ARG OPENCODE_VERSION="2.4.6"
 ARG OPENCODE_SHA256_X64="b8267b620dc96ff1b093c25a601226e315c346b9eb9a5ab0a8be5849ac871c7e"
 ARG OPENCODE_SHA256_ARM64="057ac6274a93efb63f6356d4f3f32b3c76873a787abcdbd913a540c841939bfa"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
