@@ -445,7 +445,7 @@ USER root
 # Codex bypasses the release-age delay; per-architecture SHA256 verification
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
-ARG CODEX_VERSION="0.174.0"
+ARG CODEX_VERSION="0.175.0"
 ARG CODEX_SHA256_X64="c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
 ARG CODEX_SHA256_ARM64="9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
 USER igou
