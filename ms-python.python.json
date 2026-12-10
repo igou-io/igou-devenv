@@ -1325,6 +1325,11 @@
       "version": "2026.10.0",
       "releaseTimestamp": "2026-10-14T21:46:34.190Z",
       "isStable": true
+    },
+    {
+      "version": "2026.14.0",
+      "releaseTimestamp": "2026-12-09T22:36:14.407Z",
+      "isStable": true
     }
   ]
 }
