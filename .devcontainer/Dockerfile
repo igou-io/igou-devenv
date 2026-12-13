@@ -340,7 +340,7 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   curl -sL "https://downloads.cursor.com/lab/<VER>/linux/x64/agent-cli-package.tar.gz" | sha256sum
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
-ARG CURSOR_AGENT_VERSION="2026.12.04-3564be9"
+ARG CURSOR_AGENT_VERSION="2026.12.10-bbb5732"
 ARG CURSOR_AGENT_SHA256_X64="49a6a2d2c1aa87ad1156d1e639bdefc679c698e90191f7ef591803824063bc68"
 ARG CURSOR_AGENT_SHA256_ARM64="53792978c23e6fdd50f7153908a3e0a4afa41d861026c16fd745959eaaf5ee44"
 USER igou
@@ -445,7 +445,7 @@ USER root
 # Codex bypasses the release-age delay; per-architecture SHA256 verification
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
-ARG CODEX_VERSION="0.177.3"
+ARG CODEX_VERSION="0.177.4"
 ARG CODEX_SHA256_X64="385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 ARG CODEX_SHA256_ARM64="a2cc80cb84f729216d0c52304acb358cde6f0899b15306bbc81e995ecee55002"
 USER igou
