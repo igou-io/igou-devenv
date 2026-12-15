@@ -446,8 +446,8 @@ USER root
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
 ARG CODEX_VERSION="0.178.0"
-ARG CODEX_SHA256_X64="5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
-ARG CODEX_SHA256_ARM64="708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94"
+ARG CODEX_SHA256_X64="493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
+ARG CODEX_SHA256_ARM64="bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
 USER igou
 RUN set -eux; \
     ARCH_RAW=$(uname -m); \
