@@ -288,7 +288,7 @@ RUN chown -R igou:igou /home/igou/.config
 # The signed manifest supplies per-platform checksums, so version bumps need no
 # SHA recapture. Like Codex/OpenCode, Claude bypasses the release-age delay.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION="2.1.351"
+ARG CLAUDE_CODE_VERSION="2.1.352"
 ARG CLAUDE_CODE_PGP_FPR="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 # Keep image pins authoritative rather than updating binaries at runtime.
 ENV DISABLE_AUTOUPDATER=1
@@ -340,7 +340,7 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   curl -sL "https://downloads.cursor.com/lab/<VER>/linux/x64/agent-cli-package.tar.gz" | sha256sum
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
-ARG CURSOR_AGENT_VERSION="2026.12.10-bbb5732"
+ARG CURSOR_AGENT_VERSION="2026.12.15-99da7c2"
 ARG CURSOR_AGENT_SHA256_X64="05cc4609d415b89d2ef087739d98c08c1cef8e01f96ffaf8ead766bab7794df5"
 ARG CURSOR_AGENT_SHA256_ARM64="867102a8c063f1dff9333c443eb7f04a4c3a446bae9a4f03227d63afa70395cc"
 USER igou
@@ -388,7 +388,7 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.6.0"
+ARG OPENCODE_VERSION="2.6.3"
 ARG OPENCODE_SHA256_X64="132dfaf6666a82e575740dce06052ec86c0f0fa96d35ce8a960724daa4b1f0b8"
 ARG OPENCODE_SHA256_ARM64="498fc9b7511a544828fcde494a54023fb80d5414473f99184ea57d06373ed652"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
@@ -445,7 +445,7 @@ USER root
 # Codex bypasses the release-age delay; per-architecture SHA256 verification
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
-ARG CODEX_VERSION="0.178.0"
+ARG CODEX_VERSION="0.179.0"
 ARG CODEX_SHA256_X64="493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
 ARG CODEX_SHA256_ARM64="bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
 USER igou
