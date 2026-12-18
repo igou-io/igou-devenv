@@ -288,7 +288,7 @@ RUN chown -R igou:igou /home/igou/.config
 # The signed manifest supplies per-platform checksums, so version bumps need no
 # SHA recapture. Like Codex/OpenCode, Claude bypasses the release-age delay.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION="2.1.351"
+ARG CLAUDE_CODE_VERSION="2.1.352"
 ARG CLAUDE_CODE_PGP_FPR="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 # Keep image pins authoritative rather than updating binaries at runtime.
 ENV DISABLE_AUTOUPDATER=1
@@ -340,9 +340,9 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   curl -sL "https://downloads.cursor.com/lab/<VER>/linux/x64/agent-cli-package.tar.gz" | sha256sum
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
-ARG CURSOR_AGENT_VERSION="2026.12.10-bbb5732"
-ARG CURSOR_AGENT_SHA256_X64="05cc4609d415b89d2ef087739d98c08c1cef8e01f96ffaf8ead766bab7794df5"
-ARG CURSOR_AGENT_SHA256_ARM64="867102a8c063f1dff9333c443eb7f04a4c3a446bae9a4f03227d63afa70395cc"
+ARG CURSOR_AGENT_VERSION="2026.12.15-99da7c2"
+ARG CURSOR_AGENT_SHA256_X64="af67770ce88e20bd9271acf9f72f2b734aa8a1b4d2d3b557691358ced1c46343"
+ARG CURSOR_AGENT_SHA256_ARM64="9a0046ecf1269b3f58e2254ac2329f2694e40c6ecc1829434597f0bf8bf37c3c"
 USER igou
 RUN set -eux; \
     ARCH_RAW=$(uname -m); \
@@ -388,9 +388,9 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.6.0"
-ARG OPENCODE_SHA256_X64="132dfaf6666a82e575740dce06052ec86c0f0fa96d35ce8a960724daa4b1f0b8"
-ARG OPENCODE_SHA256_ARM64="498fc9b7511a544828fcde494a54023fb80d5414473f99184ea57d06373ed652"
+ARG OPENCODE_VERSION="2.6.3"
+ARG OPENCODE_SHA256_X64="60ddede214da4e20e4821a5687fcc0456e944a2723eb4e15ab985fb69265da96"
+ARG OPENCODE_SHA256_ARM64="03a7c31ef7397c85e714084415d1df665bb6b87ce97cc77232184f5d69e6e33b"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
 # consumers (Hermes kubernetes-backend session pods run this image with
 # BASH_ENV=/home/igou/.bashrc and no /workspace/igou-devenv checkout) get
@@ -445,9 +445,9 @@ USER root
 # Codex bypasses the release-age delay; per-architecture SHA256 verification
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
-ARG CODEX_VERSION="0.178.0"
-ARG CODEX_SHA256_X64="493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
-ARG CODEX_SHA256_ARM64="bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
+ARG CODEX_VERSION="0.179.0"
+ARG CODEX_SHA256_X64="415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
+ARG CODEX_SHA256_ARM64="2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
 USER igou
 RUN set -eux; \
     ARCH_RAW=$(uname -m); \
