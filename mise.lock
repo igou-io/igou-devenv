@@ -145,16 +145,16 @@ checksum = "sha256:de78ecdbd2f1a84cca0063a7ecbc440240fc14b6ebccbb17f4646b792a8c5
 url = "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-x86_64-unknown-linux-gnu.tar.gz"
 
 [[tools."http:oc"]]
-version = "5.0.1"
+version = "5.0.4"
 backend = "http:oc"
 
 [tools."http:oc"."platforms.linux-arm64"]
-checksum = "sha256:fd14b9fe47ce0eb254a8e376ce4d213906cb942d04cbd00876bdad370ced30ae"
-url = "https://mirror.openshift.com/pub/openshift-v4/aarch64/clients/ocp/5.0.1/openshift-client-linux.tar.gz"
+checksum = "sha256:5897fdebc1b93bd7dda08befaff3d626b32c467609a3c4142560be6df7bb3732"
+url = "https://mirror.openshift.com/pub/openshift-v4/aarch64/clients/ocp/5.0.4/openshift-client-linux.tar.gz"
 
 [tools."http:oc"."platforms.linux-x64"]
-checksum = "sha256:9be0ad418ece7aa19fbb99a9259a800c4d234d08766c9b782eb321659b9c59e8"
-url = "https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/5.0.1/openshift-client-linux.tar.gz"
+checksum = "sha256:c7a79ec95aacd02d78b0fa4fca447a8907c5f550cefd24d532ee4e54348a0bf7"
+url = "https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/5.0.4/openshift-client-linux.tar.gz"
 
 [[tools."http:rustfs-cli"]]
 version = "0.1.38"
