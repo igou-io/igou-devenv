@@ -389,8 +389,8 @@ USER root
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION="2.6.5"
-ARG OPENCODE_SHA256_X64="f67bb15c7558cb7a5c4e522f27e952db394107036f44b6123ad41ccc606acb7b"
-ARG OPENCODE_SHA256_ARM64="d5cb84272523a55a774b8bdf9e79aa2a165b3543c9d6da287cfd4ae332188b90"
+ARG OPENCODE_SHA256_X64="749efc401d353aa45a64b860ff287cbe3ab0185fd2cc19c6ad5100f8dd0a6618"
+ARG OPENCODE_SHA256_ARM64="9599821c05db9c68b976cdafc3a92165ba2a311314fa8bce6e704296980e46c1"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
 # consumers (Hermes kubernetes-backend session pods run this image with
 # BASH_ENV=/home/igou/.bashrc and no /workspace/igou-devenv checkout) get
