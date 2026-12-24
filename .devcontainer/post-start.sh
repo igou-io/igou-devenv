@@ -49,22 +49,18 @@ echo "==> Pruning container writable layer..."
 
 # ---------------------------------------------------------------------------
 # Docker socket permissions — reuse the group owning the socket's GID so
-# the non-root user can access it without socat proxying.
+# the non-root user can access it without socat proxying. A no-op under
+# systemd, where devenv-docker-group.service already ran at boot.
 # ---------------------------------------------------------------------------
-if [ -S /var/run/docker.sock ]; then
-    SOCK_GID=$(stat -c '%g' /var/run/docker.sock)
-    SOCK_GROUP=$(getent group "$SOCK_GID" | cut -d: -f1 || true)
-    if [ -z "$SOCK_GROUP" ]; then
-        if getent group docker &>/dev/null; then
-            sudo groupmod -g "$SOCK_GID" docker
-        else
-            sudo groupadd -g "$SOCK_GID" docker
-        fi
-        SOCK_GROUP="docker"
-    fi
-    if [ -n "$SOCK_GROUP" ] && ! id -nG | grep -qw "$SOCK_GROUP"; then
-        sudo usermod -aG "$SOCK_GROUP" "$(whoami)"
-    fi
+sudo /usr/local/bin/devenv-docker-group "$(id -un)"
+
+# The full devcontainer boots systemd (see rootfs/usr/local/bin/devenv-init),
+# which owns D-Bus and socket-activates libvirt. CI's test container and a
+# locally built image (`make up`) have no systemd and use the manual starts.
+if [ -d /run/systemd/system ]; then
+    HAVE_SYSTEMD=1
+else
+    HAVE_SYSTEMD=
 fi
 
 # ---------------------------------------------------------------------------
@@ -75,7 +71,7 @@ fi
 # directly because `pgrep` is not in this container image, and the socket
 # file under /run can be a stale tmpfs leftover from a prior container.
 # ---------------------------------------------------------------------------
-if command -v dbus-daemon >/dev/null 2>&1; then
+if [ -z "$HAVE_SYSTEMD" ] && command -v dbus-daemon >/dev/null 2>&1; then
     if grep -q dbus-daemon /proc/[0-9]*/comm 2>/dev/null; then
         echo "==> dbus-daemon already running"
     else
@@ -98,28 +94,21 @@ fi
 # ---------------------------------------------------------------------------
 # Start the modular libvirt daemons (virtqemud, virtnetworkd, virtstoraged) so
 # the community.libvirt Ansible modules and `virsh -c qemu:///system` all work.
-# systemd is not running here, so we start each daemon directly. polkitd is not
-# present in this container, so we disable polkit auth and fall back to
+# Without systemd we start each daemon directly. polkitd is not present in this
+# container, so the image disables polkit auth in favour of
 # socket-permission-only auth (auth_unix = "none"). Idempotent: skips daemons
 # that already have a socket.
 # ---------------------------------------------------------------------------
 for d in virtqemud virtnetworkd virtstoraged; do
-    if ! command -v "$d" >/dev/null 2>&1; then
+    if [ -n "$HAVE_SYSTEMD" ] || ! command -v "$d" >/dev/null 2>&1; then
         continue
     fi
     sock="/var/run/libvirt/${d}-sock"
-    conf="/etc/libvirt/${d}.conf"
     if [ -S "$sock" ]; then
         echo "==> $d already running"
         continue
     fi
     echo "==> Starting $d..."
-    if [ -f "$conf" ] && sudo grep -q '^#auth_unix_rw' "$conf" 2>/dev/null; then
-        sudo sed -i \
-            -e 's/^#auth_unix_ro = "polkit"/auth_unix_ro = "none"/' \
-            -e 's/^#auth_unix_rw = "polkit"/auth_unix_rw = "none"/' \
-            "$conf"
-    fi
     sudo mkdir -p /var/run/libvirt /var/log/libvirt
     sudo "$d" --daemon
     for _ in 1 2 3; do
@@ -152,7 +141,21 @@ if command -v t3 >/dev/null 2>&1; then
     T3_PORT="${T3CODE_PORT:-3773}"
     T3_HOST="${T3CODE_HOST:-0.0.0.0}"
     mkdir -p "$HOME/.t3"
-    if ss -ltnH 2>/dev/null | awk '{print $4}' | grep -qE "[:.]${T3_PORT}\$"; then
+    if [ -n "$HAVE_SYSTEMD" ]; then
+        # The user service gets this shell's environment, so agents see the
+        # same credentials helpers and PATH as a terminal in the container.
+        echo "==> Starting t3code.service on ${T3_HOST}:${T3_PORT} (pairing info: ~/.t3/serve.log)..."
+        XDG_RUNTIME_DIR="/run/user/$(id -u)"
+        export XDG_RUNTIME_DIR T3_HOST
+        for _ in $(seq 1 30); do
+            systemctl --user list-units >/dev/null 2>&1 && break
+            sleep 0.5
+        done
+        mapfile -t names < <(compgen -e | grep -E '^[A-Za-z_][A-Za-z0-9_]*$' | grep -vxE '_|PWD|OLDPWD|SHLVL')
+        systemctl --user import-environment "${names[@]}"
+        systemctl --user start t3code.service
+        wait_for_listen "$T3_PORT" "t3 serve" "$HOME/.t3/serve.log"
+    elif ss -ltnH 2>/dev/null | awk '{print $4}' | grep -qE "[:.]${T3_PORT}\$"; then
         echo "==> t3 serve already listening on :${T3_PORT}"
     else
         echo "==> Starting t3 serve on ${T3_HOST}:${T3_PORT} (pairing info: ~/.t3/serve.log)..."

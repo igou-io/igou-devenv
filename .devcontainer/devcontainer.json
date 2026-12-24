@@ -22,7 +22,10 @@
         "--device=/dev/fuse",
         "--device=/dev/net/tun",
         "--network=host",
-        "--group-add=994"
+        "--group-add=994",
+        "--cgroupns=private",
+        "--tmpfs=/run",
+        "--stop-signal=SIGRTMIN+3"
     ],
     "remoteUser": "igou",
     "containerUser": "root",

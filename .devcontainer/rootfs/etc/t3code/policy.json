@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "organization": "igou-devenv",
+  "settings": {
+    "autoUpdateProviders": {
+      "value": false,
+      "locked": true
+    }
+  },
+  "limits": {
+    "updates": {
+      "mode": "off"
+    }
+  }
+}

@@ -486,6 +486,35 @@ RUN set -eux; \
     git -C /opt/tmux-plugins/tmux-continuum checkout "$TMUX_CONTINUUM_SHA"; \
     rm -rf /opt/tmux-plugins/*/.git
 
+# ---------------------------------------------------------------------------
+# systemd for the full devcontainer, so T3 Code can keep its server responsive
+# while agents are busy. Only the devcontainer CLI starts it, through the
+# metadata label below; `docker run`, Hermes and Dev Spaces are unaffected.
+#
+# The full devcontainer is privileged and sees the host's /dev, so nothing may
+# start unless rootfs/usr/share/devenv/systemd-units lists it: Fedora's defaults
+# include fstrim, raid-check, smartd, udev and sysctl, which would act on the
+# host. /tmp stays on the container's disk and is never aged out.
+# ---------------------------------------------------------------------------
+COPY .devcontainer/rootfs/ /
+RUN set -eux; \
+    systemctl enable devenv-docker-group.service; \
+    find /usr/lib/systemd/system /etc/systemd/system -path '*.wants/*' ! -name '*.target' -printf '%f\n' \
+        | sort -u | grep -vxFf /usr/share/devenv/systemd-units > /tmp/masked-units; \
+    printf '%s\n' console-getty.service getty@.service nfs-client.target serial-getty@.service tmp.mount >> /tmp/masked-units; \
+    while IFS= read -r unit; do ln -sfn /dev/null "/etc/systemd/system/$unit"; done < /tmp/masked-units; \
+    rm /tmp/masked-units; \
+    mkdir -p /etc/systemd/system-generators /var/lib/systemd/linger; \
+    for generator in /usr/lib/systemd/system-generators/*; do \
+        ln -s /dev/null "/etc/systemd/system-generators/$(basename "$generator")"; \
+    done; \
+    touch /var/lib/systemd/linger/igou; \
+    for daemon in virtqemud virtnetworkd virtstoraged; do \
+        sed -i -e 's/^#auth_unix_ro = "polkit"/auth_unix_ro = "none"/' \
+            -e 's/^#auth_unix_rw = "polkit"/auth_unix_rw = "none"/' "/etc/libvirt/$daemon.conf"; \
+    done
+LABEL devcontainer.metadata='[{"entrypoint":"exec /usr/local/bin/devenv-init"}]'
+
 # Make the igou home traversable by other UIDs.
 #
 # useradd gives /home/igou mode 0700, which is right for a devcontainer where

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Give a user the group that owns the mounted Docker socket, whose GID comes
+# from the host. Reuses the group already holding that GID.
+set -eu
+user="$1"
+sock=/var/run/docker.sock
+[ -S "$sock" ] || exit 0
+gid=$(stat -c '%g' "$sock")
+group=$(getent group "$gid" | cut -d: -f1)
+if [ -z "$group" ]; then
+    group=docker
+    if getent group docker >/dev/null; then
+        groupmod -g "$gid" docker
+    else
+        groupadd -g "$gid" docker
+    fi
+fi
+id -nG "$user" | grep -qw "$group" || usermod -aG "$group" "$user"

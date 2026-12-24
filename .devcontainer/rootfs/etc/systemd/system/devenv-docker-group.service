@@ -1,0 +1,10 @@
+[Unit]
+Description=Grant igou the Docker socket's group
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/devenv-docker-group igou
+
+[Install]
+WantedBy=multi-user.target

@@ -96,6 +96,11 @@ jobs:
                 PATH=/home/igou/.local/bin:/home/igou/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 /workspace/igou-devenv/tests/ci-run.sh'
 
+      # Boot the image under systemd as the devcontainer CLI does. Kept apart from
+      # the suite above, which runs in the image without systemd.
+      - name: Test the systemd boot
+        run: tests/test-systemd.sh "${IMAGE}:latest"
+
       - name: Push image
         id: push
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
