@@ -288,7 +288,7 @@ RUN chown -R igou:igou /home/igou/.config
 # The signed manifest supplies per-platform checksums, so version bumps need no
 # SHA recapture. Like Codex/OpenCode, Claude bypasses the release-age delay.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION="2.1.353"
+ARG CLAUDE_CODE_VERSION="2.1.358"
 ARG CLAUDE_CODE_PGP_FPR="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 # Keep image pins authoritative rather than updating binaries at runtime.
 ENV DISABLE_AUTOUPDATER=1
@@ -388,7 +388,7 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.6.6"
+ARG OPENCODE_VERSION="2.6.7"
 ARG OPENCODE_SHA256_X64="9523a559ceaedf0479e3c41e4ab9c1e35d4ad979b63d9389266e9a1b064638a5"
 ARG OPENCODE_SHA256_ARM64="c501695409f4150bcb26d4af4aca28692785c0927cc3a93a29c0c1eeb0ba2b44"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
@@ -445,7 +445,7 @@ USER root
 # Codex bypasses the release-age delay; per-architecture SHA256 verification
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
-ARG CODEX_VERSION="0.179.0"
+ARG CODEX_VERSION="0.180.0"
 ARG CODEX_SHA256_X64="415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
 ARG CODEX_SHA256_ARM64="2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
 USER igou
