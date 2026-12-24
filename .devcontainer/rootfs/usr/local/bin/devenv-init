@@ -4,4 +4,17 @@
 # own command. systemd gives T3 Code the user manager it needs to run agents at
 # a lower CPU and memory priority than the server.
 export container=docker
+
+# A `docker exec` that arrives while systemd starts lands in the container's
+# top cgroup, and the kernel then refuses CPU control for everything below it.
+# Turning the controllers on first makes Docker put later ones beside PID 1.
+cgroup=/sys/fs/cgroup
+mkdir -p "$cgroup/init.scope" 2>/dev/null
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+    while read -r pid; do
+        echo "$pid" > "$cgroup/init.scope/cgroup.procs"
+    done < "$cgroup/cgroup.procs"
+    echo "+cpu +memory +pids" > "$cgroup/cgroup.subtree_control" && break
+done 2>/dev/null
+
 exec /usr/lib/systemd/systemd --system --unit=multi-user.target

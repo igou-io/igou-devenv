@@ -23,6 +23,9 @@ check() {
 }
 root() { docker exec -u root "$NAME" bash -c "$1"; }
 user() { docker exec -u igou -e HOME=/home/igou -e XDG_RUNTIME_DIR=/run/user/1000 "$NAME" bash -c "$1"; }
+weights() {
+    root 'cd /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice && cat t3code.service/cpu.weight app-t3code.slice/cpu.weight | xargs' || true
+}
 start_devcontainer_hooks() {
     docker exec -u igou -e HOME=/home/igou -e BASH_ENV=/home/igou/.bashrc \
         -e SSH_AUTH_SOCK=/tmp/ssh-agent.sock "$NAME" \
@@ -65,7 +68,7 @@ check "system reached running state" [ "$(root 'systemctl is-system-running --wa
 check "T3 Code answers" user 'curl -fsS -m 5 --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:3773/'
 check "T3 Code runs as the user service" [ "$(user 'systemctl --user is-active t3code.service')" = active ]
 check "agent scopes are on" user 'grep -q "Agent scopes are on" ~/.t3/serve.log'
-weights=$(root 'cd /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice && cat t3code.service/cpu.weight app-t3code.slice/cpu.weight | xargs')
+weights=$(weights)
 check "server and agents have CPU weights 1000 and 10 (got: $weights)" [ "$weights" = "1000 10" ]
 
 # Anything else running could act on the host through /dev.
@@ -94,10 +97,14 @@ fi
 
 user 'touch /tmp/keep-me'
 docker restart "$NAME" >/dev/null
+# Commands that arrive while systemd starts must not cost T3 its priority.
+for _ in 1 2 3 4 5 6; do docker exec -d "$NAME" sleep 60; done
 sleep 3
 start_devcontainer_hooks
 check "/tmp survives a restart" user 'test -e /tmp/keep-me'
 check "T3 Code answers after a restart" user 'curl -fsS -m 5 --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:3773/'
+weights=$(weights)
+check "CPU weights survive a busy restart (got: $weights)" [ "$weights" = "1000 10" ]
 stop_started=$SECONDS
 docker stop "$NAME" >/dev/null
 check "the container stops cleanly ($((SECONDS - stop_started))s)" [ $((SECONDS - stop_started)) -lt 10 ]
