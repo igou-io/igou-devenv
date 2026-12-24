@@ -105,6 +105,7 @@ container you are running in.
 ├── init.sh              # host-side initializeCommand
 ├── post-create.sh       # shell config, workspace file
 ├── post-start.sh        # SSH agent bootstrap, libvirt/dbus, t3 startup
+├── rootfs/              # systemd units, T3 service and update policy copied into the image
 ├── hygiene.sh           # Writable-layer prune (nested podman, scratchpads, caches), from post-start
 └── requirements.txt     # pinned Python packages
 dotfiles/                # .bashrc, .bashrc.d/ (shell functions, sourced non-interactively too), tmux, workspace file
@@ -115,6 +116,15 @@ igou-docs/devenv/         # operational documentation and decision records (comp
 mise.toml / mise.lock    # mise-managed tool versions and per-asset checksums
 renovate.json            # Renovate config
 ```
+
+The devcontainer CLI boots the published image with systemd as PID 1, through the
+`devcontainer.metadata` label; any other `docker run` keeps the normal command.
+Only units listed in `rootfs/usr/share/devenv/systemd-units` may start, because
+the full devcontainer is privileged and sees the host's `/dev`. T3 Code runs as
+the user service `t3code.service`. Check it with
+`tests/test-systemd.sh <image>`; run that against Docker, not in the devcontainer
+you are using. An image built by `make up` has no label and starts T3 without
+systemd.
 
 Lifecycle hooks:
 

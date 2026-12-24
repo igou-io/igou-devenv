@@ -1,0 +1,22 @@
+# Started by post-start.sh, which first imports the devcontainer environment.
+# The weights match the unit `t3 service install` writes; the agents' slice gets
+# CPUWeight=10. T3 Code sets that slice up itself.
+[Unit]
+Description=T3 Code server
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+WorkingDirectory=/workspace
+ExecStart=/usr/local/bin/t3 serve --host ${T3_HOST}
+KillMode=mixed
+OOMPolicy=continue
+Restart=always
+RestartSec=5
+CPUWeight=1000
+IOWeight=1000
+MemoryLow=1536M
+OOMScoreAdjust=100
+StandardOutput=append:%h/.t3/serve.log
+StandardError=append:%h/.t3/serve.log
