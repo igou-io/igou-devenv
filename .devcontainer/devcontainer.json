@@ -25,7 +25,7 @@
         "--group-add=994"
     ],
     "remoteUser": "igou",
-    "containerUser": "igou",
+    "containerUser": "root",
     "containerEnv": {
         "SSH_AUTH_SOCK": "/tmp/ssh-agent.sock",
         "HOME": "/home/igou",
