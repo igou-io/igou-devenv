@@ -389,8 +389,8 @@ USER root
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION="2.6.7"
-ARG OPENCODE_SHA256_X64="9523a559ceaedf0479e3c41e4ab9c1e35d4ad979b63d9389266e9a1b064638a5"
-ARG OPENCODE_SHA256_ARM64="c501695409f4150bcb26d4af4aca28692785c0927cc3a93a29c0c1eeb0ba2b44"
+ARG OPENCODE_SHA256_X64="fdde270813c51927d3b1344f91465c253b92141c476639b72048be7a4448a1ab"
+ARG OPENCODE_SHA256_ARM64="844e642c5e194f58e0fa30d975edf222ba16549f449a51b726377f034640d5c7"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
 # consumers (Hermes kubernetes-backend session pods run this image with
 # BASH_ENV=/home/igou/.bashrc and no /workspace/igou-devenv checkout) get
@@ -446,8 +446,8 @@ USER root
 # and the required build/tests remain the install gate.
 # renovate: datasource=github-releases depName=openai/codex extractVersion=^rust-v(?<version>.+)$
 ARG CODEX_VERSION="0.180.0"
-ARG CODEX_SHA256_X64="415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
-ARG CODEX_SHA256_ARM64="2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
+ARG CODEX_SHA256_X64="2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2"
+ARG CODEX_SHA256_ARM64="bb96fb69894e0047233cb116a231cb14048c48245dd3a78cc4133925e5c580d8"
 USER igou
 RUN set -eux; \
     ARCH_RAW=$(uname -m); \
