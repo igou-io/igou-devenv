@@ -22,7 +22,7 @@ jobs:
   coverage:
     runs-on: ubuntu-latest
     container:
-      image: docker.io/renovate/renovate:45.25.3@sha256:0687c42a10fe5f78c50a4976a66d6b3e877b1ff9c582966dd5451e0f03b683de
+      image: docker.io/renovate/renovate:45.39.1@sha256:045378bc66fe78008064b85b3c057c81dd73d40ec03e25efdada827f3726dd47
       options: --user 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
