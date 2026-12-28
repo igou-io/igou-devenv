@@ -43,6 +43,7 @@ unset _rc
 mkdir -p "$TESTDIR/keys"
 ssh-keygen -t ed25519 -f "$TESTDIR/keys/k1" -N '' -q -C "testkey@mock"
 ssh-keygen -t ed25519 -f "$TESTDIR/keys/k2" -N '' -q -C "otherkey@mock"
+ssh-keygen -t ed25519 -f "$TESTDIR/keys/k3" -N '' -q -C "plainkey@mock"
 
 export MOCK_OP_SECRETS_FILE="$TESTDIR/mock-secrets"
 cat > "$MOCK_OP_SECRETS_FILE" << EOF
@@ -50,6 +51,8 @@ op://lab_ssh/testkey/private key?ssh-format=openssh=file:$TESTDIR/keys/k1
 op://lab_ssh/testkey/public key=file:$TESTDIR/keys/k1.pub
 op://lab_ssh/otherkey/private key?ssh-format=openssh=file:$TESTDIR/keys/k2
 op://lab_ssh/otherkey/public key=file:$TESTDIR/keys/k2.pub
+op://lab_ssh/plainkey/private key=file:$TESTDIR/keys/k3
+op://lab_ssh/plainkey/public key=file:$TESTDIR/keys/k3.pub
 EOF
 export MOCK_OP_LOG="$TESTDIR/op-calls.log"
 
@@ -126,6 +129,15 @@ if grep -q "op read op://lab_ssh/testkey/private key?ssh-format=openssh" "$MOCK_
 else
     fail "key requested in openssh format"
 fi
+
+# A key stored as text in a concealed field (not a native SSH Key item)
+ssh-use plainkey > /dev/null 2>&1
+if ssh-add -l | grep -q "plainkey@mock"; then
+    ok "ssh-use loads a key stored in a plain field"
+else
+    fail "ssh-use loads a key stored in a plain field ($(ssh-add -l))"
+fi
+ssh-unuse plainkey > /dev/null 2>&1
 
 # Re-running is idempotent (re-adds the same key, count stays 1)
 ssh-use testkey > /dev/null 2>&1
