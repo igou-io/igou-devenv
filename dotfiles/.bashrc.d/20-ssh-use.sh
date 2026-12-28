@@ -8,7 +8,7 @@
 # ssh-use pipes a private key from 1Password straight into agent memory —
 # never onto disk — with a bounded lifetime. ssh-unuse removes one key by its
 # public half, or all keys with no argument.
-#   ssh-use                  # load the default key (github)
+#   ssh-use                  # load the default key (ansible)
 #   ssh-use lab-nodes        # load op://lab_ssh/lab-nodes
 #   SSH_USE_TTL=1h ssh-use   # override the default 12h lifetime
 #   SSH_USE_VAULT=other ssh-use mykey
@@ -16,7 +16,11 @@ ssh-use() {
     local item="${1:-ansible}"
     local vault="${SSH_USE_VAULT:-lab_ssh}"
     local ttl="${SSH_USE_TTL:-12h}"
-    if ! op read "op://${vault}/${item}/private key?ssh-format=openssh" \
+    # 1Password Connect cannot write SSH Key items, so rotated keys are stored as
+    # OpenSSH text in a concealed field. Native SSH Key items need the query
+    # parameter, and plain fields reject it.
+    if ! { op read "op://${vault}/${item}/private key?ssh-format=openssh" 2>/dev/null \
+            || op read "op://${vault}/${item}/private key"; } \
             | ssh-add -t "$ttl" - 2>/dev/null; then
         echo "Failed to load SSH key '${item}' from vault '${vault}'"
         return 1

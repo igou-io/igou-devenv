@@ -303,14 +303,16 @@ There is no host SSH agent forwarding and no private key on disk (see
 [ADR-0004](https://github.com/igou-io/igou-docs/blob/main/devenv/Devenv%20Environment%20and%20Credential%20Decisions.md)). `post-start.sh` starts an
 **empty** container-local ssh-agent on `/tmp/ssh-agent.sock` (the fixed path
 `devcontainer.json` exports as `SSH_AUTH_SOCK`); every terminal shares it.
-Keys are stored as native SSH Key items in 1Password and loaded on demand:
+Keys are stored in 1Password, as native SSH Key items or as OpenSSH text in a
+concealed `private key` field (Connect cannot write SSH Key items), and loaded on
+demand:
 
 ```bash
-ssh-use                  # load the default key (op://lab_ssh/github)
+ssh-use                  # load the default key (op://lab_ssh/ansible)
 ssh-use lab-nodes        # load a different item from the vault
 SSH_USE_TTL=1h ssh-use   # override the default 12h agent lifetime
 ssh-add -l               # audit what's loaded
-ssh-unuse github         # remove one key
+ssh-unuse ansible        # remove one key
 ssh-unuse                # remove all keys
 ```
 
@@ -539,7 +541,7 @@ ensure-ssh-agent    # restart the container-local agent, then ssh-use again
 ```
 
 **`ssh-use` fails to resolve the key:** check 1Password auth (`op vault list`)
-and that the item exists: `op read "op://lab_ssh/github/public key"`.
+and that the item exists: `op read "op://lab_ssh/ansible/public key"`.
 
 ### Docker
 
