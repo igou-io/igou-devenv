@@ -340,7 +340,7 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   curl -sL "https://downloads.cursor.com/lab/<VER>/linux/x64/agent-cli-package.tar.gz" | sha256sum
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
-ARG CURSOR_AGENT_VERSION="2026.12.15-99da7c2"
+ARG CURSOR_AGENT_VERSION="2026.12.23-045d656"
 ARG CURSOR_AGENT_SHA256_X64="af67770ce88e20bd9271acf9f72f2b734aa8a1b4d2d3b557691358ced1c46343"
 ARG CURSOR_AGENT_SHA256_ARM64="9a0046ecf1269b3f58e2254ac2329f2694e40c6ecc1829434597f0bf8bf37c3c"
 USER igou
@@ -388,7 +388,7 @@ USER root
 # OpenCode bypasses the release-age delay; per-architecture SHA256 verification
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION="2.6.7"
+ARG OPENCODE_VERSION="2.7.0"
 ARG OPENCODE_SHA256_X64="fdde270813c51927d3b1344f91465c253b92141c476639b72048be7a4448a1ab"
 ARG OPENCODE_SHA256_ARM64="844e642c5e194f58e0fa30d975edf222ba16549f449a51b726377f034640d5c7"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
