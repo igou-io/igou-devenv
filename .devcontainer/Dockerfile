@@ -341,8 +341,8 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
 ARG CURSOR_AGENT_VERSION="2026.12.23-045d656"
-ARG CURSOR_AGENT_SHA256_X64="af67770ce88e20bd9271acf9f72f2b734aa8a1b4d2d3b557691358ced1c46343"
-ARG CURSOR_AGENT_SHA256_ARM64="9a0046ecf1269b3f58e2254ac2329f2694e40c6ecc1829434597f0bf8bf37c3c"
+ARG CURSOR_AGENT_SHA256_X64="a3e30342107d18925ec8f0caaddfdaea187ea05b7d8498259c34e3bbb5635094"
+ARG CURSOR_AGENT_SHA256_ARM64="9e4036633c7f34754a335156876a5bd257c97387e8f2de39277205ecbaaa004d"
 USER igou
 RUN set -eux; \
     ARCH_RAW=$(uname -m); \
@@ -389,8 +389,8 @@ USER root
 # remains mandatory, matching Codex.
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION="2.7.0"
-ARG OPENCODE_SHA256_X64="fdde270813c51927d3b1344f91465c253b92141c476639b72048be7a4448a1ab"
-ARG OPENCODE_SHA256_ARM64="844e642c5e194f58e0fa30d975edf222ba16549f449a51b726377f034640d5c7"
+ARG OPENCODE_SHA256_X64="f639c89ca8bf2f48f38f24aef00120238594540cacf89f32272e16dcc2e996e1"
+ARG OPENCODE_SHA256_ARM64="c6ce12e19eb0f8fd62f2f6e9c711c468ffded55ab4c1e76dc1b44c034f8446e6"
 # Shell functions + the profile resolver baked into the image so NON-devcontainer
 # consumers (Hermes kubernetes-backend session pods run this image with
 # BASH_ENV=/home/igou/.bashrc and no /workspace/igou-devenv checkout) get
