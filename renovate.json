@@ -161,6 +161,16 @@
       "automerge": false
     },
     {
+      "description": "tektoncd/cli tags versions before (or without) publishing binaries, and mise can only lock published releases. Offer releases, not tags, so one missing release cannot block the whole group.",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchPackageNames": [
+        "tektoncd/cli"
+      ],
+      "overrideDatasource": "github-releases"
+    },
+    {
       "description": "Use released Fedora versions instead of development image tags",
       "enabled": true,
       "matchDatasources": [
