@@ -340,7 +340,7 @@ ARG MINIMUM_RELEASE_AGE_DAYS=3
 #   curl -sL "https://downloads.cursor.com/lab/<VER>/linux/x64/agent-cli-package.tar.gz" | sha256sum
 #   (repeat for arm64)
 # renovate: datasource=custom.cursor-agent depName=cursor-agent versioning=loose
-ARG CURSOR_AGENT_VERSION="2026.12.23-045d656"
+ARG CURSOR_AGENT_VERSION="2026.12.29-c9d2c23"
 ARG CURSOR_AGENT_SHA256_X64="a3e30342107d18925ec8f0caaddfdaea187ea05b7d8498259c34e3bbb5635094"
 ARG CURSOR_AGENT_SHA256_ARM64="9e4036633c7f34754a335156876a5bd257c97387e8f2de39277205ecbaaa004d"
 USER igou
